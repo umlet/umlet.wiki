@@ -1,1 +1,1 @@
-Welcome to the umlet wiki!
+Welcome to the UMLet wiki!
