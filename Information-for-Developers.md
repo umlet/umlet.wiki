@@ -63,7 +63,7 @@ Download Launch4J, import the launch4j_project.xml file and you can create updat
 ### What functions should be tested before each release (currently only manually)
 
 Before every release the following parts of UMLet should be tested:
-  * Batch-Start (eg: "-action=convert -format=pdf -filename=C:/{{{*}}}.uxf -output=C:\")
+  * Batch-Start (eg: "-action=convert -format=pdf -filename=C:/*.uxf -output=C:\") (there is also a checked in Eclipse launcher for this in the Baselet project)
   * Grouping and Selectionhandling of elements
   * Export to pdf and bmp
   * Custom Elements (make sure there are no compile errors)
