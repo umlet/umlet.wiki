@@ -22,9 +22,9 @@ To avoid these errors please download an Eclipse version with Eclipse Plug-In de
 
 ### How do I start the program from Eclipse?
 
-* Swing: Run as Application -###  Java Application. Then select Main.java (or use the "start" target from the ant-script "ant.xml")
-* Eclipse Plugin: Run As -###  Eclipse Application
-* GWT: Run As -###  Web Application
+* Swing: Run as Application ->  Java Application. Then select Main.java (or use the "start" target from the ant-script "ant.xml")
+* Eclipse Plugin: Run As ->  Eclipse Application
+* GWT: Run As ->  Web Application
 
 ***
 
@@ -32,7 +32,7 @@ To avoid these errors please download an Eclipse version with Eclipse Plug-In de
 
 The ant file only works in Eclipse and only if it running in the same JRE as the workspace.
 
-Therefore right click on the target to run and select "Run As" -###  "External Tools Configurations"
+Therefore right click on the target to run and select "Run As" ->  "External Tools Configurations"
 Click on the "JRE" tab and select "Run in the same JRE as the workspace"
 
 ***
@@ -40,7 +40,7 @@ Click on the "JRE" tab and select "Run in the same JRE as the workspace"
 ### BaseletGWT has BaseletElements as Project Reference, but Baselet links the sources instead. Why?
 
 As described above Baselet is a mixed project for standalone and plugin version of Umlet.
-The standalone part and the ant-exports work using a project reference, but when using "Run As -###  Eclipse Application" (e.g. for debugging code) it will fail due to missing BaseletElement classes.
+The standalone part and the ant-exports work using a project reference, but when using "Run As ->  Eclipse Application" (e.g. for debugging code) it will fail due to missing BaseletElement classes.
 
 The reason is plugin development uses its own dependency handling which ignores project dependencies, but uses linked sources.
 
