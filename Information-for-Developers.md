@@ -1,0 +1,70 @@
+### Why is there more than one project?
+
+Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application.
+
+* Baselet is the Swing Standalone and Eclipse Plugin project
+
+* BaseletGWT is the GWT based Web-Version
+
+* BaseletElement is the project containing shared files
+
+***
+
+### Some classes in the "com.baselet.plugin" package have errors.
+
+The classes in this package represent the sourcecode of the eclipse plugin version of the program.
+It seems that your Eclipse version has no Eclipse Plug-In development support.
+
+To avoid these errors please download an Eclipse version with Eclipse Plug-In development support like
+"Eclipse for RCP/Plug-in Developers" or "Eclipse Classic"
+
+***
+
+### How do I start the program from Eclipse?
+
+* Swing: Run as Application -###  Java Application. Then select Main.java (or use the "start" target from the ant-script "ant.xml")
+* Eclipse Plugin: Run As -###  Eclipse Application
+* GWT: Run As -###  Web Application
+
+***
+
+### The ant-script "ant.xml" shows the following error: "ant.xml:69: Problem: failed to create task or type eclipse.refreshLocal"
+
+The ant file only works in Eclipse and only if it running in the same JRE as the workspace.
+
+Therefore right click on the target to run and select "Run As" -###  "External Tools Configurations"
+Click on the "JRE" tab and select "Run in the same JRE as the workspace"
+
+***
+
+### BaseletGWT has BaseletElements as Project Reference, but Baselet links the sources instead. Why?
+
+As described above Baselet is a mixed project for standalone and plugin version of Umlet.
+The standalone part and the ant-exports work using a project reference, but when using "Run As -###  Eclipse Application" (e.g. for debugging code) it will fail due to missing BaseletElement classes.
+
+The reason is plugin development uses its own dependency handling which ignores project dependencies, but uses linked sources.
+
+***
+
+### Do I need a JDK or can I compile UMLet using a JRE?
+
+The JRE is enough to run the compiled UMLet, but for development and for starting UMLet using Eclipse launchers you should use JDK
+
+***
+
+### How do you create exe files?
+
+Executables are created using http://launch4j.sourceforge.net
+
+Download Launch4J, import the launch4j_project.xml file and you can create updated versions of the executable
+
+***
+
+### What functions should be tested before each release (currently only manually)
+
+Before every release the following parts of UMLet should be tested:
+  * Batch-Start (eg: "-action=convert -format=pdf -filename=C:/{{{*}}}.uxf -output=C:\")
+  * Grouping and Selectionhandling of elements
+  * Export to pdf and bmp
+  * Custom Elements (make sure there are no compile errors)
+  * Eclipse Plugin working
