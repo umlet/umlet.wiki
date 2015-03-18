@@ -22,9 +22,9 @@ To avoid these errors please download an Eclipse version with Eclipse Plug-In de
 
 ### How do I start the program from Eclipse?
 
-* Swing: Run as Application ->  Java Application. Then select Main.java (or use the "start" target from the ant-script "ant.xml")
-* Eclipse Plugin: Run As ->  Eclipse Application (INFO: this only works if the Project dependency from '''Baselet''' to '''BaseletElements''' is replaced by linking the '''BaseletElements/src''' folder as an additional src folder for '''Baselet'''. This is necessary because of the different way Eclipse Plugins handle their dependencies and should be fixed in the future (e.g. by migrating to a build tool like Maven))
-* GWT: Run As ->  Web Application -> select umletino.html
+* **Swing:** Run as Application ->  Java Application -> select Main.java (or use the "start" target from the ant-script "ant.xml")
+* **Eclipse Plugin:** Run As ->  Eclipse Application (INFO: this only works if the Project dependency from **Baselet** to **BaseletElements** is replaced by linking the **BaseletElements/src** folder as an additional src folder for **Baselet**. This is necessary because of the different way Eclipse Plugins handle their dependencies and should be fixed in the future (e.g. by migrating to a build tool like Maven))
+* **GWT:** Run As ->  Web Application -> select umletino.html
 
 ***
 
