@@ -26,6 +26,8 @@ To avoid these errors please download an Eclipse version with Eclipse Plug-In de
 * **Eclipse Plugin:** Run As ->  Eclipse Application (INFO: this only works if the Project dependency from **Baselet** to **BaseletElements** is replaced by linking the **BaseletElements/src** folder as an additional src folder for **Baselet**. This is necessary because of the different way Eclipse Plugins handle their dependencies and should be fixed in the future (e.g. by migrating to a build tool like Maven))
 * **GWT:** Run As ->  Web Application -> select umletino.html
 
+There are also preconfigured Eclipse *.launch files in the **Baselet** project
+
 ***
 
 ### The ant-script "ant.xml" shows the following error: "ant.xml:69: Problem: failed to create task or type eclipse.refreshLocal"
