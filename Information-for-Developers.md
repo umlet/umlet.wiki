@@ -70,3 +70,11 @@ Before every release the following parts of UMLet should be tested:
   * Export to pdf and bmp
   * Custom Elements (make sure there are no compile errors)
   * Eclipse Plugin working
+
+***
+
+### How do I develop the GWT version?
+
+* Setup the GWT environment (see http://www.gwtproject.org/gettingstarted.html)
+* As the "Classic Dev Mode" support will be removed from all browsers soon (currently it still works on Chrome), use "Super Dev Mode" instead and use the Plugin https://sdbg.github.io/ to allow debugging within Eclipse
+* Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
