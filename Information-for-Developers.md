@@ -73,7 +73,7 @@ Before every release the following parts of UMLet should be tested:
 
 ***
 
-### How do I develop the GWT version?
+### How do I execute and debug the GWT version?
 
 * Setup the GWT environment (see http://www.gwtproject.org/gettingstarted.html)
 * As the "Classic Dev Mode" support will be removed from all browsers soon (currently it still works on Chrome), use "Super Dev Mode" instead and use the Plugin https://sdbg.github.io/ to allow debugging within Eclipse
