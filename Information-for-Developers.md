@@ -16,7 +16,7 @@ The classes in this package represent the sourcecode of the eclipse plugin versi
 It seems that your Eclipse version has no Eclipse Plug-In development support.
 
 To avoid these errors please download an Eclipse version with Eclipse Plug-In development support like
-"Eclipse for RCP/Plug-in Developers" or "Eclipse Classic"
+**Eclipse for RCP/Plug-in Developers** or **Eclipse Classic**
 
 ***
 
@@ -43,8 +43,7 @@ This workaround is necessary until UMLet is migrated to a build tool like Maven 
 
 ### I'm adding a CustomElement from the menu, but it shows many errors
 
-As mentioned in ''How do I start the program from Eclipse?'', you must link the BaseletElements src folder and remove the project dependency.
-This is due to the fact that the CustomElement compiler also does not recognize Eclipse Project dependencies.
+Please follow the instructions in **Should BaseletElements be an Eclipse project dependency or linked src folder?** to develop CustomElements in Eclipse
 
 ***
 
@@ -54,6 +53,14 @@ The ant file only works in Eclipse and only if it running in the same JRE as the
 
 Therefore right click on the target to run and select "Run As" ->  "External Tools Configurations"
 Click on the "JRE" tab and select "Run in the same JRE as the workspace"
+
+***
+
+### How do I execute and debug the GWT version?
+
+* Setup the GWT environment (see http://www.gwtproject.org/gettingstarted.html)
+* As the "Classic Dev Mode" support will be removed from all browsers soon (currently it still works on Chrome), use "Super Dev Mode" instead and use the Plugin https://sdbg.github.io/ to allow debugging within Eclipse
+* Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
 
 ***
 
@@ -79,11 +86,3 @@ Before every release the following parts of UMLet should be tested:
   * Export to pdf and bmp
   * Custom Elements (make sure there are no compile errors)
   * Eclipse Plugin working
-
-***
-
-### How do I execute and debug the GWT version?
-
-* Setup the GWT environment (see http://www.gwtproject.org/gettingstarted.html)
-* As the "Classic Dev Mode" support will be removed from all browsers soon (currently it still works on Chrome), use "Super Dev Mode" instead and use the Plugin https://sdbg.github.io/ to allow debugging within Eclipse
-* Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
