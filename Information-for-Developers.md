@@ -23,10 +23,28 @@ To avoid these errors please download an Eclipse version with Eclipse Plug-In de
 ### How do I start the program from Eclipse?
 
 * **Swing:** Run as Application ->  Java Application -> select Main.java (or use the "start" target from the ant-script "ant.xml")
-* **Eclipse Plugin:** Run As ->  Eclipse Application (INFO: this only works if the Project dependency from **Baselet** to **BaseletElements** is replaced by linking the **BaseletElements/src** folder as an additional src folder for **Baselet**. This is necessary because of the different way Eclipse Plugins handle their dependencies and should be fixed in the future (e.g. by migrating to a build tool like Maven))
+* **Eclipse Plugin:** Run As ->  Eclipse Application (also read **Should BaseletElements be an Eclipse project dependency or linked src folder?**)
 * **GWT:** Run As ->  Web Application -> select umletino.html
 
 There are also preconfigured Eclipse .launch files in the **Baselet** project
+
+***
+
+### Should BaseletElements be an Eclipse project dependency or linked src folder?
+
+As long as you don't want to debug the Eclipse Plugin or Custom Elements, it is more convenient to have a project dependency from **Baselet** to **BaseletElements**.
+
+If you want to debug the Eclipse Plugin or Custom Elements, you must remove the dependency to **BaseletElements** and replace it by linking the **BaseletElements/src** folder as an additional src folder for **Baselet**.
+
+This is necessary because of the different way Eclipse Plugins and the Custom Element compiler handle their dependencies.
+This workaround is necessary until UMLet is migrated to a build tool like Maven which would be able to handle the dependencies in a way which works everywhere.
+
+***
+
+### I'm adding a CustomElement from the menu, but it shows many errors
+
+As mentioned in ''How do I start the program from Eclipse?'', you must link the BaseletElements src folder and remove the project dependency.
+This is due to the fact that the CustomElement compiler also does not recognize Eclipse Project dependencies.
 
 ***
 
@@ -36,15 +54,6 @@ The ant file only works in Eclipse and only if it running in the same JRE as the
 
 Therefore right click on the target to run and select "Run As" ->  "External Tools Configurations"
 Click on the "JRE" tab and select "Run in the same JRE as the workspace"
-
-***
-
-### BaseletGWT has BaseletElements as Project Reference, but Baselet links the sources instead. Why?
-
-As described above Baselet is a mixed project for standalone and plugin version of Umlet.
-The standalone part and the ant-exports work using a project reference, but when using "Run As ->  Eclipse Application" (e.g. for debugging code) it will fail due to missing BaseletElement classes.
-
-The reason is plugin development uses its own dependency handling which ignores project dependencies, but uses linked sources.
 
 ***
 
