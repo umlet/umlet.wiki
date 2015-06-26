@@ -9,6 +9,12 @@ Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Appli
 * BaseletElement is the project containing shared files
 
 ***
+### Why are there compile errors in the BaseletElement project?
+
+Some elements with a complex syntax use JavaCC to generate a parser for its content.
+Therefore please run the main goal of BaseletElement/build.xml once to generate the missing classes
+
+***
 
 ### Some classes in the "com.baselet.plugin" package have errors.
 
