@@ -70,9 +70,9 @@ Click on the "JRE" tab and select "Run in the same JRE as the workspace"
 
 ***
 
-### GWT is missing some classes in its emulation
+### GWT shows compile errors one some methods (like Arrays.copyOf)
 
-* Please update to GWT 2.7.0 or newer, since 2.6.* is missing some Java classes which are used in UMLet (see #330)
+* Please update to GWT 2.7.0 or newer, since 2.6.* is missing some Java classes which are used in UMLet (see https://github.com/umlet/umlet/pull/330)
 
 ***
 
