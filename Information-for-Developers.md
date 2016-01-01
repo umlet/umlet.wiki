@@ -1,18 +1,33 @@
 ### Why is there more than one project?
 
-Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application.
-
+Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application. It is a multi-module maven project with the following modules:
 * Baselet is the Swing Standalone and Eclipse Plugin project
-
 * BaseletGWT is the GWT based Web-Version
-
 * BaseletElement is the project containing shared files
 
-***
-### Why are there compile errors in the BaseletElement project?
+* umlet-eclipse-plugin: the eclipse plugin project which is built with tycho. The maven build
+makes sure everything is set up exactly as PDE/Tycho expect it.
+* umlet-eclipse-plugin-deps: a helper module for the eclipse plugin which is required for the tycho interaction
+* umlet-elements: the shared code which mostly consists of element implementations
+* umlet-gwt: the source code for UMLetino, the web version of UMLet
+* umlet-res: resources of UMLet which should be placed on top level instead of within jars (e.g., to let the user change the palettes without unzipping jars)
+* umlet-standalone: the Swing Standalone UMLet endpoint
+* umlet-swing: the Swing specific UMLet code which is shared by the Eclipse Plugin and Standalone UMLet
 
-Some elements with a complex syntax use JavaCC to generate a parser for its content.
-Therefore please run the main goal of BaseletElement/build.xml once to generate the missing classes
+***
+### How to setup UMLet in my Eclipse IDE?
+
+UMLet uses several generators and does some specific file copies to make the Eclipse Plugin module work, therefore the following setup steps are necessary to build UMLet:
+
+1. You should have an Eclipse IDE with Maven integration (m2eclipse) and Git integration
+1.1. If you want to debug the UMLet Eclipse Plugin, you should have the Plug-in Development Environment (PDE) installed
+1.2. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin) and optionally the SDBG Eclipse Plugin (https://sdbg.github.io/) to debug Umletino using the SuperDev Mode within Eclipse. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
+
+2. Afterwards clone this Git repository and use "Import -> Existing Maven Projects" to import the UMLet project and its modules.
+
+3. Now you should see several compile errors because generated sources are missing. To generate those make an initial maven build (e.g. by calling "mvn clean install" or using the "umlet-parent/launch/mvn clean install.launch" which does the same
+
+4. Afterwards you have to update the Maven Projects from the pom.xml files (using Alt+F5) to fix the remaining errors in the umlet-eclipse-plugin
 
 ***
 
@@ -59,14 +74,6 @@ The ant file only works in Eclipse and only if it running in the same JRE as the
 
 Therefore right click on the target to run and select "Run As" ->  "External Tools Configurations"
 Click on the "JRE" tab and select "Run in the same JRE as the workspace"
-
-***
-
-### How do I execute and debug the GWT version?
-
-* Setup the GWT environment (Eclipse Plugin can be found here: https://github.com/gwt-plugins/gwt-eclipse-plugin)
-* As the "Classic Dev Mode" support will be removed from all browsers soon (currently it still works on Chrome), use "Super Dev Mode" instead and use the Plugin https://sdbg.github.io/ to allow debugging within Eclipse
-* Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
 
 ***
 
