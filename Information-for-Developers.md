@@ -16,9 +16,9 @@ makes sure everything is set up exactly as PDE/Tycho expect it.
 UMLet uses several generators and does some specific file copies to make the Eclipse Plugin module work, therefore the following setup steps are necessary to build UMLet:
 
 1. You should have an Eclipse IDE with Maven integration (m2eclipse) and Git integration
-1.1. If you want to debug the UMLet Eclipse Plugin, you should have the Plug-in Development Environment (PDE) installed
-1.2. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin) and optionally the SDBG Eclipse Plugin (https://sdbg.github.io/) to debug Umletino using the SuperDev Mode within Eclipse. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
-1.3 A useful setting is "Window -> Preferences -> Maven -> Hude folders of physically nested modules" to avoid "Open Type" from listing types multiple times
+  1. A useful setting is "Window -> Preferences -> Maven -> Hude folders of physically nested modules" to avoid "Open Type" from listing types multiple times
+  2. If you want to debug the UMLet Eclipse Plugin, you should have the Plug-in Development Environment (PDE) installed
+  3. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin) and optionally the SDBG Eclipse Plugin (https://sdbg.github.io/) to debug Umletino using the SuperDev Mode within Eclipse. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
 
 2. Afterwards clone this Git repository and use "Import -> Existing Maven Projects" to import the UMLet project and its modules.
 
