@@ -1,10 +1,6 @@
 ### Why is there more than one project?
 
 Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application. It is a multi-module maven project with the following modules:
-* Baselet is the Swing Standalone and Eclipse Plugin project
-* BaseletGWT is the GWT based Web-Version
-* BaseletElement is the project containing shared files
-
 * umlet-eclipse-plugin: the eclipse plugin project which is built with tycho. The maven build
 makes sure everything is set up exactly as PDE/Tycho expect it.
 * umlet-eclipse-plugin-deps: a helper module for the eclipse plugin which is required for the tycho interaction
@@ -31,68 +27,15 @@ UMLet uses several generators and does some specific file copies to make the Ecl
 
 ***
 
-### Some classes in the "com.baselet.plugin" package have errors.
-
-The classes in this package represent the sourcecode of the eclipse plugin version of the program.
-It seems that your Eclipse version has no Eclipse Plug-In development support.
-
-To avoid these errors please download an Eclipse version with Eclipse Plug-In development support like
-**Eclipse for RCP/Plug-in Developers** or **Eclipse Classic**
-
-***
-
 ### How do I start the program from Eclipse?
 
-* **Swing:** Run as Application ->  Java Application -> select Main.java (or use the "start" target from the ant-script "ant.xml")
-* **Eclipse Plugin:** Run As ->  Eclipse Application (also read **Should BaseletElements be an Eclipse project dependency or linked src folder?**)
-* **GWT:** Run As ->  Web Application -> select umletino.html
-
-There are also preconfigured Eclipse .launch files in the **Baselet** project
-
-***
-
-### Should BaseletElements be an Eclipse project dependency or linked src folder?
-
-As long as you don't want to debug the Eclipse Plugin or Custom Elements, it is more convenient to have a project dependency from **Baselet** to **BaseletElements**.
-
-If you want to debug the Eclipse Plugin or Custom Elements, you must remove the dependency to **BaseletElements** and replace it by linking the **BaseletElements/src** folder as an additional src folder for **Baselet**.
-
-This is necessary because of the different way Eclipse Plugins and the Custom Element compiler handle their dependencies.
-This workaround is necessary until UMLet is migrated to a build tool like Maven which would be able to handle the dependencies in a way which works everywhere.
-
-***
-
-### I'm adding a CustomElement from the menu, but it shows many errors
-
-Please follow the instructions in **Should BaseletElements be an Eclipse project dependency or linked src folder?** to develop CustomElements in Eclipse
-
-***
-
-### The ant-script "ant.xml" shows the following error: "ant.xml:69: Problem: failed to create task or type eclipse.refreshLocal"
-
-The ant file only works in Eclipse and only if it running in the same JRE as the workspace.
-
-Therefore right click on the target to run and select "Run As" ->  "External Tools Configurations"
-Click on the "JRE" tab and select "Run in the same JRE as the workspace"
-
-***
-
-### GWT shows compile errors one some methods (like Arrays.copyOf)
-
-* Please update to GWT 2.7.0 or newer, since 2.6.* is missing some Java classes which are used in UMLet (see https://github.com/umlet/umlet/pull/330)
-
-***
-
-### Do I need a JDK or can I compile UMLet using a JRE?
-
-The JRE is enough to run the compiled UMLet, but for development and for starting UMLet using Eclipse launchers you should use JDK
+use the launchers which are located in umlet-parent/launch/ to debug the different UMLet versions
 
 ***
 
 ### How do you create exe files?
 
 Executables are created using http://launch4j.sourceforge.net
-
 Download Launch4J, import the launch4j_project.xml file and you can create updated versions of the executable
 
 ***
