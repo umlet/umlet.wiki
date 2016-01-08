@@ -43,6 +43,18 @@ The ico and pngs in several sizes can be created from one source image using htt
 
 ***
 
+### How do do a release?
+
+1. Update the version with "mvn changeVersion.launch" and afterwards do a maven build with "mvn clean install.launch"
+2. Check that all pom.xml files and the MANIFEST.MF contain the correct version
+3. create a new tag which contains the changes (either per commandline or with Eclipse Egit the following way:
+  1. commit (but do not push) the changes to the local branch
+  2. use "Show History" on umlet-parent
+  3. right click on the commit and select "Create Tag"
+  4. enter a name for the tag and click "create tag and start push" -> Next -> Finish
+
+***
+
 ### What functions should be tested before each release (currently only manually)
 
 Before every release the following parts of UMLet should be tested:
