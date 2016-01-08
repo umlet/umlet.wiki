@@ -39,6 +39,8 @@ use the launchers which are located in umlet-parent/launch/ to debug the differe
 Executables are created using http://launch4j.sourceforge.net
 Download Launch4J, import the launch4j_project.xml file and you can create updated versions of the executable
 
+The ico and pngs in several sizes can be created from one source image using https://iconverticons.com
+
 ***
 
 ### What functions should be tested before each release (currently only manually)
