@@ -20,12 +20,10 @@ UMLet uses several generators and does some specific file copies to make the Ecl
   2. A useful setting is "Window -> Preferences -> Maven -> Hide folders of physically nested modules" to avoid "Open Type" from listing types multiple times
   3. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin). Optionally you can also install the SDBG Eclipse Plugin (https://sdbg.github.io/), which enables debugging (using the SuperDev Mode) within Eclipse.
     1. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
-
 2. Afterwards clone this Git repository and use "Import -> Existing Maven Projects" to import the UMLet project and its modules.
-
-3. Now you should see several compile errors because generated sources are missing. To generate those make an initial maven build (e.g. by calling "mvn clean install" or using the "umlet-parent/launch/mvn clean install.launch" which does the same
-
-4. Afterwards you have to update the Maven Projects from the pom.xml files (using Alt+F5) to fix the remaining errors in the umlet-eclipse-plugin
+3. Now you should see several compile errors because generated sources are missing. To generate those, make an initial maven build (e.g. by calling "mvn clean install" or using the "umlet-parent/launch/mvn clean install.launch")
+4. Afterwards select all Umlet modules and press F5 (to be sure that the filesystem is synched with Eclipse)
+5. Afterwards select all Umlet modules and press Alt+F5 -> OK to update the Maven Projects with the information from the pom.xml files
 
 ***
 
