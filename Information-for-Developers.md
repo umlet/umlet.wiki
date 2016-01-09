@@ -17,7 +17,7 @@ UMLet uses several generators and does some specific file copies to make the Ecl
 
 1. You should have an Eclipse IDE with Maven integration (m2eclipse) and Git integration
   1. A useful setting is "Window -> Preferences -> Maven -> Hude folders of physically nested modules" to avoid "Open Type" from listing types multiple times
-  2. If you want to debug the UMLet Eclipse Plugin, you should have the Plug-in Development Environment (PDE) installed
+  2. If you want to debug the UMLet Eclipse Plugin, you should have the Plug-in Development Environment (PDE) installed (e.g. by installing "Eclipse for RCP and RAP Developers")
   3. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin) and optionally the SDBG Eclipse Plugin (https://sdbg.github.io/) to debug Umletino using the SuperDev Mode within Eclipse. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
 
 2. Afterwards clone this Git repository and use "Import -> Existing Maven Projects" to import the UMLet project and its modules.
@@ -43,7 +43,7 @@ The ico and pngs in several sizes can be created from one source image using htt
 
 ***
 
-### How do do a release?
+### What must be done to release UMLet?
 
 1. Update the version with "mvn changeVersion.launch" (updates pom.xml versions and MANIFEST.MF version in eclipse project)
 2. Afterwards do a maven build with "mvn clean install.launch" (IMPORTANT: step 1 and 2 cannot be combined into one mvn call, otherwise some maven plugins such as tycho would still use the old version)
