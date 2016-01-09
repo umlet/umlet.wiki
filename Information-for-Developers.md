@@ -15,10 +15,11 @@ makes sure everything is set up exactly as PDE/Tycho expect it.
 
 UMLet uses several generators and does some specific file copies to make the Eclipse Plugin module work, therefore the following setup steps are necessary to build UMLet:
 
-1. You should have an Eclipse IDE with Maven integration (m2eclipse) and Git integration
-  1. A useful setting is "Window -> Preferences -> Maven -> Hude folders of physically nested modules" to avoid "Open Type" from listing types multiple times
-  2. If you want to debug the UMLet Eclipse Plugin, you should have the Plug-in Development Environment (PDE) installed (e.g. by installing "Eclipse for RCP and RAP Developers")
-  3. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin) and optionally the SDBG Eclipse Plugin (https://sdbg.github.io/) to debug Umletino using the SuperDev Mode within Eclipse. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
+1. You should use an Eclipse IDE with Maven integration (m2e) and Git integration (EGit).
+  1. A good choice is the "Eclipse for RCP and RAP Developers" which comes with m2e and EGit and with the Plug-in Development Environment (PDE) which you need to debug the UMLet Eclipse Plugin.
+  2. A useful setting is "Window -> Preferences -> Maven -> Hide folders of physically nested modules" to avoid "Open Type" from listing types multiple times
+  3. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin). Optionally you can also install the SDBG Eclipse Plugin (https://sdbg.github.io/), which enables debugging (using the SuperDev Mode) within Eclipse.
+    1. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
 
 2. Afterwards clone this Git repository and use "Import -> Existing Maven Projects" to import the UMLet project and its modules.
 
