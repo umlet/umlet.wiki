@@ -56,10 +56,18 @@ The ico and pngs in several sizes can be created from one source image using htt
 
 ***
 
+### How can I enable logging output in the compiled UMLet version?
+
+1. Copy a log4j.properties file into the Umlet directory (same location as umlet.jar) (sample log4j.properties: https://github.com/umlet/umlet/blob/master/umlet-standalone/src/test/resources/log4j.properties)
+2. start UMLet with the following command: `java -Dlog4j.configuration=file:log4j.properties -jar umlet.jar`
+
+***
+
 ### What functions should be tested before each release (currently only manually)
 
 Before every release the following parts of UMLet should be tested:
-  * Batch-Start (eg: "-action=convert -format=pdf -filename=C:/*.uxf -output=C:\") (there is also an Eclipse launcher in the Baselet project which also uses Headless Mode "-Djava.awt.headless=true" which should also work for batch mode)
+  * Batch-Start (eg: `-action=convert -format=pdf -filename=C:/*.uxf -output=C:\`) (there is also an Eclipse launcher in the Baselet project which also uses Headless Mode "-Djava.awt.headless=true" which should also work for batch mode)
+  * starting with an uxf file as parameter (e.g. `java -jar umlet.jar palettes/Plots.uxf`) should open that file
   * Grouping and Selectionhandling of elements
   * Export to pdf and bmp
   * Custom Elements (make sure there are no compile errors)
