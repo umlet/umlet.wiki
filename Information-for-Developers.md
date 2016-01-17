@@ -25,6 +25,7 @@ UMLet uses several generators and does some specific file copies to make the Ecl
 3. Now you should see several compile errors because generated sources are missing. To generate those, make an initial maven build (e.g. by calling "mvn clean install" or using the "umlet-parent/launch/mvn clean install.launch")
 4. Afterwards select all Umlet modules and press F5 (to be sure that the filesystem is synched with Eclipse)
 5. Afterwards select all Umlet modules and press Alt+F5 -> OK to update the Maven Projects with the information from the pom.xml files
+6. If you don't need the Eclipse plugin or the GWT version, uncomment the module entries in the parent-pom.xml and they won't be built
 
 ***
 
