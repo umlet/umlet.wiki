@@ -50,6 +50,6 @@ replace `<type>com.umlet.element.Class</type>` with `<id>UMLClass</id>`
 which will convert old class elements to the new class element
 
 The easiest way to find the IDs of the new elements is to enable the developer mode (File -> Options -> Developer Mode). Now when selecting an element, you will see its ID on the lower right corner.
-Unfortunately there is no such feature for old elements (you will have to look into the uxf to find the type)
+The type of the deprecated type is not shown in v14.1 (you will have to look into the uxf to find it), but will be visible in v14.2+ to make migration easier
 
 After the conversion of an UXF, I would suggest to open both diagrams and check if they look the same (as I said before some commands have changed such as setting text alignment)
