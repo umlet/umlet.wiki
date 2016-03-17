@@ -62,7 +62,7 @@ Although the compiler based approach is very flexible and allows the user to use
 * Not mixable with other elements: Custom Elements and regular elements are completely separated. It's not possible to mix them in any way
 * Portability: because Custom Elements are compiled on the fly during program execution, they are limited to environments which can use such a compiler. E.g. UMLetino (the GWT based web version of UMLet) is using JavaScript and does not allow the use of a Java compiler during runtime
 
-To fix these problems, a simpler version of custom elements has been designed, which is presented in the **Custom Drawings** palette (make sure to read the description in the bottom element on how to use them).
+To fix these problems, a simpler version of custom elements has been created (available in v14+), which is presented in the **Custom Drawings** palette (make sure to read the description in the bottom element on how to use them).
 The customizations which are shown there are not based on a compiler, but instead use a simplified Java-like syntax to allow the user to draw different shapes into existing elements.
 For example, the database-object on the top right of the palette is simply an empty Text-element (the same as in the **UML Common Elements** palette) enhanced with custom drawings.
 This kind of customization can be applied to any regular element, is secure and portable.
