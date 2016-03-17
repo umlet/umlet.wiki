@@ -53,3 +53,19 @@ The easiest way to find the IDs of the new elements is to enable the developer m
 The type of the deprecated type is not shown in v14.1 (you will have to look into the uxf to find it), but will be visible in v14.2+ to make migration easier
 
 After the conversion of an UXF, I would suggest to open both diagrams and check if they look the same (as I said before some commands have changed such as setting text alignment)
+
+
+### What is the difference between Custom Elements and the elements in the Custom Drawings palette?
+The classic Custom Elements are very flexible elements (which exist since many UMLet versions) which work by compiling Java source code to a graphical representation of an element.
+Although the compiler based approach is very flexible and allows the user to use the full power of a programming language to design elements, it has certain downsides such as:
+* Security: You should only open custom elements from trusted sources to avoid execution of malicious code (think of custom elements as opening executable files from other people)
+* Not mixable with other elements: Custom Elements and regular elements are completely separated. It's not possible to mix them in any way
+* Portability: because Custom Elements are compiled on the fly during program execution, they are limited to environments which can use such a compiler. E.g. UMLetino (the GWT based web version of UMLet) is using JavaScript and does not allow the use of a Java compiler during runtime
+
+To fix these problems, a simpler version of custom elements has been designed, which is presented in the **Custom Drawings** palette (make sure to read the description in the bottom element on how to use them).
+The customizations which are shown there are not based on a compiler, but instead use a simplified Java-like syntax to allow the user to draw different shapes into existing elements.
+For example, the database-object on the top right of the palette is simply an empty Text-element (the same as in the **UML Common Elements** palette) enhanced with custom drawings.
+This kind of customization can be applied to any regular element, is secure and portable.
+The only disadvantage is that the syntax is slightly limited in comparison to the classic Custom Element syntax (basically no loops and no if/else)
+
+In general we strongly suggest to use the new way of customizing elements (as presented in the Custom Drawings palette) and only fall back to classic Custom Elements if really complex customizations are needed.
