@@ -53,7 +53,7 @@ The ico and pngs in several sizes can be created from one source image using htt
   1. commit (but do not push!) the changes to the local branch
   2. right mouse click on "umlet-parent" -> Team -> Advanced -> Tag ...
   3. enter a name for the tag and click "create tag and start push" -> Next -> Finish
-5. Update version of master branch to next SNAPSHOT version and push it to the master branch (optional)
+5. Update version of master branch to next SNAPSHOT version (always with 3 parts: MAJOR.MINOR.BUGFIX, e.g. 14.3.0-SNAPSHOT) and push it to the master branch
 
 ***
 
