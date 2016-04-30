@@ -55,6 +55,24 @@ The type of the deprecated type is not shown in v14.1 (you will have to look int
 After the conversion of an UXF, I would suggest to open both diagrams and check if they look the same (as I said before some commands have changed such as setting text alignment)
 
 
+### How well is the Eclipse Plugin integrated in Eclipse?
+- The main features which are always active are:
+	- You can open uxf files directly within Eclipse tabs
+	- You can use the most important UMLet features via menu
+	- `File > New > Other > Other > Umlet diagram` can be used to create new diagrams
+- From v14.3 on, there exist an option to enable the enhanced Eclipse integration (see [#351](https://github.com/umlet/umlet/pull/351)). Use **Right click > configure > Enable Umlet Builder** to get the following features:
+- After saving an uxf file, Eclipse automatically exports a png file next to it.
+- Renaming an uxf or png file will automatically rename the other file and every JavaDoc link
+- Link UMLet diagrams in Javadoc using `<img src="path_to_diagram.png">`
+	- There is content assist for it, if you press ctrl+space multiple times until "Link to diagram.png" shows up
+	- type part of the diagram name and content assist will only suggest diagrams with a name matching this partial string
+	- click on an existing diagram path in Javadoc press ctrl+space to switch to a path relative to {@docRoot}
+	- ctrl+click on an existing diagram path in Javadoc opens the diagram uxf in an Eclipse tab
+	- type a diagram name while within a JavaDoc block and press Ctrl+Space until "Create and link new Umlet diagram ..." shows up to automatically create a uxf file with the suggested name
+	- JavaDoc image links are automatically updated when moving classes, packages, files and directories.
+
+
+
 ### What is the difference between Custom Elements and the elements in the Custom Drawings palette?
 The classic Custom Elements are very flexible elements (which exist since many UMLet versions) which work by compiling Java source code to a graphical representation of an element.
 Although the compiler based approach is very flexible and allows the user to use the full power of a programming language to design elements, it has certain downsides such as:
