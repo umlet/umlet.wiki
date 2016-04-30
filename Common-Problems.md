@@ -69,7 +69,7 @@ After the conversion of an UXF, I would suggest to open both diagrams and check 
 	- click on an existing diagram path in Javadoc press ctrl+space to switch to a path relative to {@docRoot}
 	- ctrl+click on an existing diagram path in Javadoc opens the diagram uxf in an Eclipse tab
 	- type a diagram name while within a JavaDoc block and press Ctrl+Space until "Create and link new Umlet diagram ..." shows up to automatically create a uxf file with the suggested name
-	- JavaDoc image links are automatically updated when moving classes, packages, files and directories.
+	- JavaDoc links are automatically updated when moving classes, packages, files and directories.
 
 
 
