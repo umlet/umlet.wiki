@@ -60,7 +60,8 @@ After the conversion of an UXF, I would suggest to open both diagrams and check 
 	- You can open uxf files directly within Eclipse tabs
 	- You can use the most important UMLet features via menu
 	- `File > New > Other > Other > Umlet diagram` can be used to create new diagrams
-- From v14.3 on, there exist an option to enable the enhanced Eclipse integration (see [#351](https://github.com/umlet/umlet/pull/351)). Use **Right click > configure > Enable Umlet Builder** to get the following features:
+
+From v14.3 on, you can enable the extended Eclipse integration with **Right click > configure > Enable Umlet Builder** or by putting a property `<com.umlet.nature.enabled>true</com.umlet.nature.enabled>` into your pom.xml (for maven projects). This enables the following additional features (see also [#351](https://github.com/umlet/umlet/pull/351)).
 - After saving an uxf file, Eclipse automatically exports a png file next to it.
 - Renaming an uxf or png file will automatically rename the other file and every JavaDoc link
 - Link UMLet diagrams in Javadoc using `<img src="path_to_diagram.png">`
