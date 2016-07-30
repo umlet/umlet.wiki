@@ -1,6 +1,7 @@
 Shortcut | Prerequisites | Action |
 --- | --- | ---
-Enter | Element or any Empty Space selected | Enter Properties Panel of selected element or Diagram/Palette| 
+Enter | Element or diagram selected | Focus Properties Panel of selected element/diagram| 
+Shift+Enter | Element or diagram selected | Clear and focus Properties of selected element/diagram| 
 Escape | Properties Panel selected | Leave Properties Panel and focus related element or diagram/palette| 
 Arrow buttons | Element(s) selected | Move selected Element(s) by one grid-space *(eg: 10px on 100% zoom, 5px on 50% zoom)*| 
 Hold left mousebutton + move mouse | Element(s) selected | Move selected Element(s) around on the grid| 
