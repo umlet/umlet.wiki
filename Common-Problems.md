@@ -74,6 +74,26 @@ From v14.3 on, you can enable the extended Eclipse integration with **Right clic
 	- JavaDoc links are automatically updated when moving classes, packages, files and directories.
 
 ***
+### I cannot setup the Eclipse Plugin
+There are many different eclipse variants and problems are often caused by conflicts with other plugins which makes it hard to analyze.
+
+For a simple test to exclude issues with other plugins, you could try to download the "Eclipse IDE for Java Developers" as zip file and follow steps 1-2 of the following list.
+If there are still issues, steps 3-5 can be used to analyze the issue with the plugin loading procedure:
+
+1. put com.umlet.plugin-{version}.jar into the eclipse/dropins folder (make sure you unzipped the downloaded file!)
+2. start eclipse using "eclipse -clean" (to make sure it reloads all plugins)
+3. after start check "Windows -> Show View -> Error Log". Are there any UMLet related errors?
+4. check the loaded plugins as described in http://stackoverflow.com/a/7777020:
+   a. Go to console view
+   b. from the dropdown select "Host OSGi Console"
+   c. enter "ss" and confirm
+   -> it should show a list of plugins which have been loaded. Is com.umlet.plugin there?
+   -> if it shows up enter "diag number_of_umlet" to get some info why it isn't loaded or "bundle  number_of_umlet" to see detailed infos about it
+5. close eclipse and restart it with additional debug info for eclipse as described http://stackoverflow.com/a/12480978
+
+
+
+***
 ### What is the difference between Custom Elements and the elements in the Custom Drawings palette?
 The classic Custom Elements are very flexible elements (which exist since many UMLet versions) which work by compiling Java source code to a graphical representation of an element.
 Although the compiler based approach is very flexible and allows the user to use the full power of a programming language to design elements, it has certain downsides such as:
