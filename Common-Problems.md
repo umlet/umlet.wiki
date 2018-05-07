@@ -80,15 +80,15 @@ There are many different eclipse variants and problems are often caused by confl
 For a simple test to exclude issues with other plugins, you could try to download the "Eclipse IDE for Java Developers" as zip file and follow steps 1-2 of the following list.
 If there are still issues, steps 3-5 can be used to analyze the issue with the plugin loading procedure:
 
-1. put com.umlet.plugin-{version}.jar into the eclipse/dropins folder (make sure you unzipped the downloaded file!)
-2. start eclipse using "eclipse -clean" (to make sure it reloads all plugins)
-3. after start check "Windows -> Show View -> Error Log". Are there any UMLet related errors?
+1. put `com.umlet.plugin-{version}.jar` into the eclipse/dropins folder (make sure you unzipped the downloaded file!)
+2. start eclipse using `eclipse -clean` (to make sure it reloads all plugins)
+3. after start check `Windows -> Show View -> Error Log`. Are there any UMLet related errors?
 4. check the loaded plugins as described in http://stackoverflow.com/a/7777020:
-   a. Go to console view
-   b. from the dropdown select "Host OSGi Console"
-   c. enter "ss" and confirm
-   -> it should show a list of plugins which have been loaded. Is com.umlet.plugin there?
-   -> if it shows up enter "diag number_of_umlet" to get some info why it isn't loaded or "bundle  number_of_umlet" to see detailed infos about it
+    1. Go to console view
+    2. from the dropdown select `Host OSGi Console`
+    3. enter `ss` and confirm
+    * it should show a list of plugins which have been loaded. Is `com.umlet.plugin` there?
+    * if it shows up enter `diag <number of umlet plugin>` to get some info why it isn't loaded or `bundle <number of umlet plugin>` to see detailed infos about it
 5. close eclipse and restart it with additional debug info for eclipse as described http://stackoverflow.com/a/12480978
 
 
