@@ -77,7 +77,7 @@ From v14.3 on, you can enable the extended Eclipse integration with **Right clic
 ### I cannot setup the Eclipse Plugin
 There are many different eclipse variants and problems are often caused by conflicts with other plugins which makes it hard to analyze.
 
-For a simple test to exclude issues with other plugins, you could try to download the "Eclipse IDE for Java Developers" as zip file and follow steps 1-2 of the following list.
+For a simple test to exclude issues with other plugins, you could try to download the **Eclipse IDE for Java Developers** as zip file and follow steps 1-2 of the following list.
 If there are still issues, steps 3-5 can be used to analyze the issue with the plugin loading procedure:
 
 1. put `com.umlet.plugin-{version}.jar` into the eclipse/dropins folder (make sure you unzipped the downloaded file!)
