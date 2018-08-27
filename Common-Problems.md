@@ -4,6 +4,53 @@ Your JVM (Java Virtual Machine) needs more memory to convert such a large diagra
 **javaw -Xms1024m -Xmx1024m -jar umlet.jar**
 
 ***
+
+### How well is the Eclipse Plugin integrated in Eclipse?
+- The main features which are always active are:
+	- You can open uxf files directly within Eclipse tabs
+	- You can use the most important UMLet features via menu
+	- `File > New > Other > Other > Umlet diagram` can be used to create new diagrams
+
+From v14.3 on, you can enable the extended Eclipse integration with **Right click > configure > Enable Umlet Builder** or by putting a property `<com.umlet.nature.enabled>true</com.umlet.nature.enabled>` into your pom.xml (for maven projects). This enables the following additional features (see also [#351](https://github.com/umlet/umlet/pull/351)).
+- After saving an uxf file, Eclipse automatically exports a png file next to it.
+- Renaming an uxf or png file will automatically rename the other file and every JavaDoc link
+- Link UMLet diagrams in Javadoc using `<img src="path_to_diagram.png">`
+	- There is content assist for it, if you press ctrl+space multiple times until "Link to diagram.png" shows up
+	- type part of the diagram name and content assist will only suggest diagrams with a name matching this partial string
+	- click on an existing diagram path in Javadoc press ctrl+space to switch to a path relative to {@docRoot}
+	- ctrl+click on an existing diagram path in Javadoc opens the diagram uxf in an Eclipse tab
+	- type a diagram name while within a JavaDoc block and press Ctrl+Space until "Create and link new Umlet diagram ..." shows up to automatically create a uxf file with the suggested name
+	- JavaDoc links are automatically updated when moving classes, packages, files and directories.
+
+***
+
+### I'm using OS X and the Eclipse Plugin crashes or Properties are read only
+There is an open bug with Eclipse Plugin + OS X which is described in https://github.com/umlet/umlet/issues/399
+We assume that the combination of the UMLet Eclipse Plugin and BetterTouchTool causes some problems. To get UMLet to work properly, in the preferences for BetterTouchTool, add an application-specific configuration for Eclipse and set it to completely disable BetterTouchTool for that application, and you should be able to work with it.
+
+***
+
+### I cannot setup the Eclipse Plugin
+**NOTE: Since v14.3 we provide an update site and you can install via Eclipse Marketplace. This should avoid most problems**
+
+There are many different eclipse variants and problems are often caused by conflicts with other plugins which makes it hard to analyze.
+
+For a simple test to exclude issues with other plugins, you could try to download the **Eclipse IDE for Java Developers** as zip file and follow steps 1-2 of the following list.
+If there are still issues, steps 3-5 can be used to analyze the issue with the plugin loading procedure:
+
+1. put `com.umlet.plugin-{version}.jar` into the eclipse/dropins folder (make sure you unzipped the downloaded file!)
+2. start eclipse using `eclipse -clean` (to make sure it reloads all plugins)
+3. after start check `Windows -> Show View -> Error Log`. Are there any UMLet related errors?
+4. check the loaded plugins as described in http://stackoverflow.com/a/7777020:
+    1. Go to console view
+    2. from the dropdown select `Host OSGi Console`
+    3. enter `ss` and confirm
+    * it should show a list of plugins which have been loaded. Is `com.umlet.plugin` there?
+    * if it shows up enter `diag <number of umlet plugin>` to get some info why it isn't loaded or `bundle <number of umlet plugin>` to see detailed infos about it
+5. close eclipse and restart it with additional debug info for eclipse as described http://stackoverflow.com/a/12480978
+
+***
+
 ### How can I convert deprecated elements (red background and deprecation text when selected) to the non deprecated ones?
 
 
@@ -56,52 +103,7 @@ The type of the deprecated type is not shown in v14.1 (you will have to look int
 After the conversion of an UXF, I would suggest to open both diagrams and check if they look the same (as I said before some commands have changed such as setting text alignment)
 
 ***
-### How well is the Eclipse Plugin integrated in Eclipse?
-- The main features which are always active are:
-	- You can open uxf files directly within Eclipse tabs
-	- You can use the most important UMLet features via menu
-	- `File > New > Other > Other > Umlet diagram` can be used to create new diagrams
 
-From v14.3 on, you can enable the extended Eclipse integration with **Right click > configure > Enable Umlet Builder** or by putting a property `<com.umlet.nature.enabled>true</com.umlet.nature.enabled>` into your pom.xml (for maven projects). This enables the following additional features (see also [#351](https://github.com/umlet/umlet/pull/351)).
-- After saving an uxf file, Eclipse automatically exports a png file next to it.
-- Renaming an uxf or png file will automatically rename the other file and every JavaDoc link
-- Link UMLet diagrams in Javadoc using `<img src="path_to_diagram.png">`
-	- There is content assist for it, if you press ctrl+space multiple times until "Link to diagram.png" shows up
-	- type part of the diagram name and content assist will only suggest diagrams with a name matching this partial string
-	- click on an existing diagram path in Javadoc press ctrl+space to switch to a path relative to {@docRoot}
-	- ctrl+click on an existing diagram path in Javadoc opens the diagram uxf in an Eclipse tab
-	- type a diagram name while within a JavaDoc block and press Ctrl+Space until "Create and link new Umlet diagram ..." shows up to automatically create a uxf file with the suggested name
-	- JavaDoc links are automatically updated when moving classes, packages, files and directories.
-
-***
-### I cannot setup the Eclipse Plugin
-**NOTE: Since v14.3 we provide an update site and you can install via Eclipse Marketplace. This should avoid most problems**
-
-There are many different eclipse variants and problems are often caused by conflicts with other plugins which makes it hard to analyze.
-
-For a simple test to exclude issues with other plugins, you could try to download the **Eclipse IDE for Java Developers** as zip file and follow steps 1-2 of the following list.
-If there are still issues, steps 3-5 can be used to analyze the issue with the plugin loading procedure:
-
-1. put `com.umlet.plugin-{version}.jar` into the eclipse/dropins folder (make sure you unzipped the downloaded file!)
-2. start eclipse using `eclipse -clean` (to make sure it reloads all plugins)
-3. after start check `Windows -> Show View -> Error Log`. Are there any UMLet related errors?
-4. check the loaded plugins as described in http://stackoverflow.com/a/7777020:
-    1. Go to console view
-    2. from the dropdown select `Host OSGi Console`
-    3. enter `ss` and confirm
-    * it should show a list of plugins which have been loaded. Is `com.umlet.plugin` there?
-    * if it shows up enter `diag <number of umlet plugin>` to get some info why it isn't loaded or `bundle <number of umlet plugin>` to see detailed infos about it
-5. close eclipse and restart it with additional debug info for eclipse as described http://stackoverflow.com/a/12480978
-
-
-
-***
-
-### I'm using OS X and the Eclipse Plugin crashes or Properties are read only
-There is an open bug with Eclipse Plugin + OS X which is described in https://github.com/umlet/umlet/issues/399
-We assume that the combination of the UMLet Eclipse Plugin and BetterTouchTool causes some problems. To get UMLet to work properly, in the preferences for BetterTouchTool, add an application-specific configuration for Eclipse and set it to completely disable BetterTouchTool for that application, and you should be able to work with it.
-
-***
 ### What is the difference between Custom Elements and the elements in the Custom Drawings palette?
 The classic Custom Elements are very flexible elements (which exist since many UMLet versions) which work by compiling Java source code to a graphical representation of an element.
 Although the compiler based approach is very flexible and allows the user to use the full power of a programming language to design elements, it has certain downsides such as:
