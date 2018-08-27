@@ -96,6 +96,12 @@ If there are still issues, steps 3-5 can be used to analyze the issue with the p
 
 
 ***
+
+### I'm using OS X and the Eclipse Plugin crashes or Properties are read only
+There is an open bug with Eclipse Plugin + OS X which is described in https://github.com/umlet/umlet/issues/399
+We assume that the combination of the UMLet Eclipse Plugin and BetterTouchTool causes some problems. To get UMLet to work properly, in the preferences for BetterTouchTool, add an application-specific configuration for Eclipse and set it to completely disable BetterTouchTool for that application, and you should be able to work with it.
+
+***
 ### What is the difference between Custom Elements and the elements in the Custom Drawings palette?
 The classic Custom Elements are very flexible elements (which exist since many UMLet versions) which work by compiling Java source code to a graphical representation of an element.
 Although the compiler based approach is very flexible and allows the user to use the full power of a programming language to design elements, it has certain downsides such as:
