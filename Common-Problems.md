@@ -30,8 +30,21 @@ We assume that the combination of the UMLet Eclipse Plugin and BetterTouchTool c
 
 ***
 
-### I cannot setup the Eclipse Plugin
-**NOTE: Since v14.3 we provide an update site and you can install via Eclipse Marketplace. This should avoid most problems**
+### I cannot setup/install the Eclipse Plugin
+There are several ways to install the Umlet Eclipse Plugin:
+1. Via [Eclipse Marketplace](https://marketplace.eclipse.org/content/umlet-uml-tool-fast-uml-diagrams)
+- Drag the install button into Eclipse or in Eclipse use "Help > Eclipse Marketplace"
+
+2. Via [Eclipse Update Site](https://www.umlet.com/umlet_latest/repository/)
+- In Eclipse use "Help > Install New Software > paste URL "http://www.umlet.com/umlet_latest/repository" and install "UMLet Eclipse Plugin"
+
+3. Via local p2 repository
+- download repository from https://www.umlet.com/changes.htm and unzip it
+- In Eclipse use "Help > Install New Software > Add > Local", locate the unzipped "repository" file and install "UMLet Eclipse Plugin" 
+
+4. Version 14.2 and older don't provide p2 update sites, therefore you must do a manual installation by putting the downloaded file into your "Eclipse/dropins" directory
+
+#### More debugging infos for v14.2
 
 There are many different eclipse variants and problems are often caused by conflicts with other plugins which makes it hard to analyze.
 
