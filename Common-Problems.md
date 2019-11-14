@@ -44,6 +44,8 @@ There are several ways to install the Umlet Eclipse Plugin:
 
 4. Version 14.2 and older don't provide p2 update sites, therefore you must do a manual installation by putting the downloaded file into your "Eclipse/dropins" directory
 
+If you have built the artifacts on your own machine, the plugin output is in umlet-eclipse-plugin/target/com.umlet.plugin-14.4.0-SNAPSHOT.jar and the p2 update site is in umlet-eclipse-p2/target/umlet-eclipse-p2-14.4.0-SNAPSHOT.zip. These artifacts can be used to install the plugin as described above.
+
 #### More debugging infos for v14.2
 
 There are many different eclipse variants and problems are often caused by conflicts with other plugins which makes it hard to analyze.
