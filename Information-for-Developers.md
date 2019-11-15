@@ -18,7 +18,7 @@ If you're only interested in one platform, you can ignore unused modules.
 * **UMLet Eclipse Plugin needs:** umlet-elements, umlet-swing, umlet-eclipse-plugin, umlet-eclipse-plugin-deps, umlet-eclipse-p2 (only if you need to build an update site)
 
 # Setting up the Umlet Dev-Environment
-Please note, that we typically cannot provide individual help on setting up the project, but if you execute the following steps, you should get Umlet to compile.
+**Please note, that we typically cannot provide individual help on setting up the project, but if you execute the following steps, you should get Umlet to compile.**
 
 ## Building Umlet via Commandline
 The master branch and every pull request ist constantly built by Travis CI. [Click here](https://travis-ci.org/umlet/umlet) to see the latest build result and check the build log. Travis is configures via [travis.yml](https://github.com/umlet/umlet/blob/master/.travis.yml) file, where you can see that it is just a simple **mvn clean install** on the main [pom.xml](https://github.com/umlet/umlet/blob/master/pom.xml) file (**-P checks**  enables additional checks during the build, but it's not required)
