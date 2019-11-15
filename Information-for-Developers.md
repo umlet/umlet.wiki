@@ -1,3 +1,22 @@
+
+# Project/Module Structure
+
+Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application. It is a multi-module maven project with the following modules:
+* **umlet-elements:** the shared code which mostly consists of element implementations
+* **umlet-gwt:** the source code for UMLetino, the web version of UMLet
+* **umlet-res:** resources of UMLet which should be placed on top level instead of within jars (e.g., to let the user change the palettes without unzipping jars)
+* **umlet-standalone:** the Swing Standalone UMLet endpoint
+* **umlet-swing:** the Swing specific UMLet code which is shared by the Eclipse Plugin and Standalone UMLet
+* **umlet-eclipse-plugin:** the eclipse plugin project which is built with tycho. The maven build
+makes sure everything is set up exactly as PDE/Tycho expect it.
+* **umlet-eclipse-plugin-deps:** a helper module for the eclipse plugin which is required for the tycho interaction
+* **umlet-eclipse-p2:** builds an Eclipse P2 repository to provide the eclise plugin as an update site.
+
+If you're only interested in one platform, you can ignore unused modules.
+* **UMLetino needs:** umlet-elements, umlet-gwt
+* **UMLet Standalone needs:** umlet-elements, umlet-swing, umlet-standalone
+* **UMLet Eclipse Plugin needs:** umlet-elements, umlet-swing, umlet-eclipse-plugin, umlet-eclipse-plugin-deps, umlet-eclipse-p2 (only if you need to build an update site)
+
 # Setting up the Umlet Dev-Environment
 Please note, that we typically cannot provide individual help on setting up the project, but if you execute the following steps, you should get Umlet to compile.
 
@@ -5,15 +24,12 @@ Please note, that we typically cannot provide individual help on setting up the 
 The master branch and every pull request ist constantly built by Travis CI. [Click here](https://travis-ci.org/umlet/umlet) to see the latest build result and check the build log. Travis is configures via [travis.yml](https://github.com/umlet/umlet/blob/master/.travis.yml) file, where you can see that it is just a simple **mvn clean install** on the main [pom.xml](https://github.com/umlet/umlet/blob/master/pom.xml) file (**-P checks**  enables additional checks during the build, but it's not required)
 Therefore the steps to build umlet are simply:
 1. Install JDK8 (future versions may also work, check the travis.yml file for the tested versions). If you don't have a JDK, we suggest to use [AdoptOpenJDK](https://adoptopenjdk.net/)
-2. Install [Apache Maven](https://maven.apache.org/) and Git
+2. Install Git and [Apache Maven](https://maven.apache.org/). **NOTE: Maven 3.6.1 cannot be used to build the Eclipse Plugin [due to a bug](https://issues.apache.org/jira/browse/MNG-6642)!**
 3. Checkout Umlet from GitHub (e.g. by cloning https://github.com/umlet/umlet.git)
 4. Open a command line, **cd** into the cloned git repository, execute **mvn clean install** and wait until the build is finished
 5. Only after you have built Umlet this way, I suggest to setup an IDE (otherwise the IDE may be the cause of build related issues)
 
-### Reduced builds
-If you are only interested in a specific release variant of Umlet, you can remove modules from [pom.xml](https://github.com/umlet/umlet/blob/master/pom.xml) before building to speed up the build.
-* if you don't need the Eclipse Plugin, remove all modules starting with **umlet-eclipse-**
-* if you don't need the GWT build (umletino), remove **umlet-gwt**
+As mentioned previously, if you are only interested in a specific release variant of Umlet, you can remove modules from [pom.xml](https://github.com/umlet/umlet/blob/master/pom.xml) to speed up the build.
 
 ## Setting up an IDE
 
@@ -34,25 +50,6 @@ UMLet uses several generators and does some specific file copies to make the Uml
 5. Select all Umlet modules and press Alt+F5 -> OK to update the Maven Projects with the information from the pom.xml files
 6. If you don't need the Eclipse plugin or the GWT version, uncomment the module entries in the parent-pom.xml and they won't be built
 7. As mentioned before, there are useful Eclipse Launchers in **umlet-parent/launch/** which can be used to build, debug, ... Umlet
-
-
-# Project/Module Structure
-
-Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application. It is a multi-module maven project with the following modules:
-* **umlet-elements:** the shared code which mostly consists of element implementations
-* **umlet-gwt:** the source code for UMLetino, the web version of UMLet
-* **umlet-res:** resources of UMLet which should be placed on top level instead of within jars (e.g., to let the user change the palettes without unzipping jars)
-* **umlet-standalone:** the Swing Standalone UMLet endpoint
-* **umlet-swing:** the Swing specific UMLet code which is shared by the Eclipse Plugin and Standalone UMLet
-* **umlet-eclipse-plugin:** the eclipse plugin project which is built with tycho. The maven build
-makes sure everything is set up exactly as PDE/Tycho expect it.
-* **umlet-eclipse-plugin-deps:** a helper module for the eclipse plugin which is required for the tycho interaction
-* **umlet-eclipse-p2:** builds an Eclipse P2 repository to provide the eclise plugin as an update site.
-
-If you're only interested in one platform, you can ignore unused modules.
-* **UMLetino needs:** umlet-elements, umlet-gwt
-* **UMLet Standalone needs:** umlet-elements, umlet-swing, umlet-standalone
-* **UMLet Eclipse Plugin needs:** umlet-elements, umlet-swing, umlet-eclipse-plugin, umlet-eclipse-plugin-deps, umlet-eclipse-p2 (only if you need the update site)
 
 # Other Info
 
