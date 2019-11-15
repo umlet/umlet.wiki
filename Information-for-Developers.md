@@ -1,4 +1,42 @@
-### Why is there more than one project?
+# Setting up the Umlet Dev-Environment
+Please note, that we typically cannot provide individual help on setting up the project, but if you execute the following steps, you should get Umlet to compile.
+
+## Building Umlet via Commandline
+The master branch and every pull request ist constantly built by Travis CI. [Click here](https://travis-ci.org/umlet/umlet) to see the latest build result and check the build log. Travis is configures via [travis.yml](https://github.com/umlet/umlet/blob/master/.travis.yml) file, where you can see that it is just a simple **mvn clean install** on the main [pom.xml](https://github.com/umlet/umlet/blob/master/pom.xml) file (**-P checks**  enables additional checks during the build, but it's not required)
+Therefore the steps to build umlet are simply:
+1. Install JDK8 (future versions may also work, check the travis.yml file for the tested versions). If you don't have a JDK, we suggest to use [AdoptOpenJDK](https://adoptopenjdk.net/)
+2. Install [Apache Maven](https://maven.apache.org/) and Git
+3. Checkout Umlet from GitHub (e.g. by cloning https://github.com/umlet/umlet.git)
+4. Open a command line, **cd** into the cloned git repository, execute **mvn clean install** and wait until the build is finished
+5. Only after you have built Umlet this way, I suggest to setup an IDE (otherwise the IDE may be the cause of build related issues)
+
+### Reduced builds
+If you are only interested in a specific release variant of Umlet, you can remove modules from [pom.xml](https://github.com/umlet/umlet/blob/master/pom.xml) before building to speed up the build.
+* if you don't need the Eclipse Plugin, remove all modules starting with **umlet-eclipse-**
+* if you don't need the GWT build (umletino), remove **umlet-gwt**
+
+## Setting up an IDE
+
+We strongly suggest to use the EclipseIDE, therefore we provide detailed instructions on the setup, but in general you can use any IDE to develop Umlet (as mentioned before the build also works with the command line).
+
+### Umlet Setup for EclipseIDE
+
+UMLet uses several generators and does some specific file copies to make the Umlet Eclipse Plugin module work, therefore the following setup steps are necessary to build UMLet:
+
+1. You should use an Eclipse IDE with Maven integration (m2e) and Git integration (EGit).
+   1. A good choice is the "Eclipse for RCP and RAP Developers" which comes with m2e and EGit and with the Plug-in Development Environment (PDE) which you need to debug the UMLet Eclipse Plugin.
+   2. A useful setting is "Window -> Preferences -> Maven -> Hide folders of physically nested modules" to avoid "Open Type" from listing types multiple times
+   3. If you see the error "Plugin execution not covered by lifecycle configuration" in the pom.xml files, you should install the appropriate connectors (they are used to tell Eclipse to do something if a Maven-Plugin is executed; e.g. if you use "add-sources" from the build-helper-plugin, you need the connector to tell Eclipse to add the src folder in the Eclipse project settings)
+   4. If you want to debug the the GWT version (UMLetino), you caninstall the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin), but usually the **umlet-parent/launch/Umletino GWT SuperDev Mode** launcher is easier to use (it starts the SuperDevMode using the maven plugin)
+2. Use "Import -> Existing Maven Projects" on the cloned Umlet Git Repository to import the UMLet project and its modules.
+3. If you see compile errors, the cause is probably that some generated sources are missing. To generate those, make an initial maven build (e.g. by calling **mvn clean install** or using the **umlet-parent/launch/mvn clean install.launch**)
+4. Select all Umlet modules and press F5 (to be sure that the filesystem is synched with Eclipse)
+5. Select all Umlet modules and press Alt+F5 -> OK to update the Maven Projects with the information from the pom.xml files
+6. If you don't need the Eclipse plugin or the GWT version, uncomment the module entries in the parent-pom.xml and they won't be built
+7. As mentioned before, there are useful Eclipse Launchers in **umlet-parent/launch/** which can be used to build, debug, ... Umlet
+
+
+# Project/Module Structure
 
 Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application. It is a multi-module maven project with the following modules:
 * **umlet-elements:** the shared code which mostly consists of element implementations
@@ -16,41 +54,23 @@ If you're only interested in one platform, you can ignore unused modules.
 * **UMLet Standalone needs:** umlet-elements, umlet-swing, umlet-standalone
 * **UMLet Eclipse Plugin needs:** umlet-elements, umlet-swing, umlet-eclipse-plugin, umlet-eclipse-plugin-deps, umlet-eclipse-p2 (only if you need the update site)
 
-***
-### How to setup UMLet in my Eclipse IDE?
+# Other Info
 
-UMLet uses several generators and does some specific file copies to make the Eclipse Plugin module work, therefore the following setup steps are necessary to build UMLet:
-
-1. You should use an Eclipse IDE with Maven integration (m2e) and Git integration (EGit).
-  1. A good choice is the "Eclipse for RCP and RAP Developers" which comes with m2e and EGit and with the Plug-in Development Environment (PDE) which you need to debug the UMLet Eclipse Plugin.
-  2. A useful setting is "Window -> Preferences -> Maven -> Hide folders of physically nested modules" to avoid "Open Type" from listing types multiple times
-  3. If you see the error "Plugin execution not covered by lifecycle configuration" in the pom.xml files, you should install the appropriate connectors (they are used to tell Eclipse to do something if a Maven-Plugin is executed; e.g. if you use "add-sources" from the build-helper-plugin, you need the connector to tell Eclipse to add the src folder in the Eclipse project settings)
-  4. If you want to debug the the GWT version (UMLetino), you should install the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin). Optionally you can also install the SDBG Eclipse Plugin (https://sdbg.github.io/), which enables debugging (using the SuperDev Mode) within Eclipse.
-    1. Setup of SDBG Eclipse Plugin required adding the following line to the eclipse.ini: "-Dchrome.location=C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" (change to the path of the chrome browser executable on your system)
-2. Afterwards clone this Git repository and use "Import -> Existing Maven Projects" to import the UMLet project and its modules.
-3. Now you should see several compile errors because generated sources are missing. To generate those, make an initial maven build (e.g. by calling "mvn clean install" or using the "umlet-parent/launch/mvn clean install.launch")
-4. Afterwards select all Umlet modules and press F5 (to be sure that the filesystem is synched with Eclipse)
-5. Afterwards select all Umlet modules and press Alt+F5 -> OK to update the Maven Projects with the information from the pom.xml files
-6. If you don't need the Eclipse plugin or the GWT version, uncomment the module entries in the parent-pom.xml and they won't be built
-
-***
-
-### How do I start the program from Eclipse?
-
-use the launchers which are located in umlet-parent/launch/ to debug the different UMLet versions
-
-***
-
-### How do you create exe files?
+## Creating the Umlet.exe
 
 Executables are created using http://launch4j.sourceforge.net
 Download Launch4J, import the launch4j_project.xml file and you can create updated versions of the executable
 
 The ico and pngs in several sizes can be created from one source image using https://iconverticons.com
 
-***
+## Enable logging in compiled Umlet
 
-### What must be done to release UMLet?
+1. Copy a log4j.properties file into the Umlet directory (same location as umlet.jar) (sample log4j.properties: https://github.com/umlet/umlet/blob/master/umlet-standalone/src/test/resources/log4j.properties)
+2. start UMLet with the following command: `java -Dlog4j.configuration=file:log4j.properties -jar umlet.jar`
+
+# Releasing Umlet
+
+## Steps to make a release build
 
 1. Update the version with "mvn changeVersion.launch" (updates pom.xml versions and MANIFEST.MF version in eclipse project)
 2. Afterwards do a maven build with "mvn clean install.launch" (IMPORTANT: step 1 and 2 cannot be combined into one mvn call, otherwise some maven plugins such as tycho would still use the old version)
@@ -61,16 +81,7 @@ The ico and pngs in several sizes can be created from one source image using htt
   3. enter a name for the tag and click "create tag and start push" -> Next -> Finish
 5. Update version of master branch to next MAJOR.MINOR.BUGFIX-SNAPSHOT version (e.g. 14.3.0-SNAPSHOT, must have 3 parts and qualifier) and push it to the master branch
 
-***
-
-### How can I enable logging output in the compiled UMLet version?
-
-1. Copy a log4j.properties file into the Umlet directory (same location as umlet.jar) (sample log4j.properties: https://github.com/umlet/umlet/blob/master/umlet-standalone/src/test/resources/log4j.properties)
-2. start UMLet with the following command: `java -Dlog4j.configuration=file:log4j.properties -jar umlet.jar`
-
-***
-
-### What functions should be tested before each release (currently only manually)
+## The following tests must be executed before a release (currently manually)
 
 Before every release the following parts of UMLet should be tested:
   * Batch-Start (eg: `-action=convert -format=pdf -filename=C:/*.uxf -output=C:\`) (there is also an Eclipse launcher in the Baselet project which also uses Headless Mode "-Djava.awt.headless=true" which should also work for batch mode)
