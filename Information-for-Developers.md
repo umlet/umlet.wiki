@@ -39,6 +39,8 @@ We strongly suggest to use the EclipseIDE, therefore we provide detailed instruc
 
 UMLet uses several generators and does some specific file copies to make the Umlet Eclipse Plugin module work, therefore the following setup steps are necessary to build UMLet:
 
+**NOTE: Eclipse 2019-09 (and possibly other versions) ships with Maven 3.6.1 which cannot be used to build the Eclipse Plugin [due to a bug](https://issues.apache.org/jira/browse/MNG-6642). Please use Maven 3.6.0 or 3.6.2**
+
 1. You should use an Eclipse IDE with Maven integration (m2e) and Git integration (EGit).
    1. A good choice is the "Eclipse for RCP and RAP Developers" which comes with m2e and EGit and with the Plug-in Development Environment (PDE) which you need to debug the UMLet Eclipse Plugin.
    2. A useful setting is "Window -> Preferences -> Maven -> Hide folders of physically nested modules" to avoid "Open Type" from listing types multiple times
