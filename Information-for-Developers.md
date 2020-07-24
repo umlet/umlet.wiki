@@ -1,10 +1,12 @@
 
 # Project/Module Structure
 
-Umlet is available as Swing Standalone application, Eclipse Plugin and GWT Application. It is a multi-module maven project with the following modules:
+Umlet is available as Swing Standalone application, Eclipse Plugin, VSCode Plugin and Web Application. It is a multi-module maven project with the following modules:
 * **umlet-elements:** the shared code which mostly consists of element implementations
-* **umlet-gwt:** the source code for UMLetino, the web version of UMLet
 * **umlet-res:** resources of UMLet which should be placed on top level instead of within jars (e.g., to let the user change the palettes without unzipping jars)
+* **umlet-gwt:** the shared code for the web version of UMLet and the VSCode plugin
+* **umlet-web:** the web version of Umlet (www.umletino.com)
+* **umlet-vscode:** the Umlet VSCode (Visual Studio Code) Plugin
 * **umlet-standalone:** the Swing Standalone UMLet endpoint
 * **umlet-swing:** the Swing specific UMLet code which is shared by the Eclipse Plugin and Standalone UMLet
 * **umlet-eclipse-plugin:** the eclipse plugin project which is built with tycho. The maven build
@@ -13,7 +15,8 @@ makes sure everything is set up exactly as PDE/Tycho expect it.
 * **umlet-eclipse-p2:** builds an Eclipse P2 repository to provide the eclise plugin as an update site.
 
 If you're only interested in one platform, you can ignore unused modules.
-* **UMLetino needs:** umlet-elements, umlet-gwt
+* **UMLetino needs:** umlet-elements, umlet-gwt, umlet-web
+* **UMLet VSCode Plugin needs:** umlet-elements, umlet-gwt, umlet-vscode
 * **UMLet Standalone needs:** umlet-elements, umlet-swing, umlet-standalone
 * **UMLet Eclipse Plugin needs:** umlet-elements, umlet-swing, umlet-eclipse-plugin, umlet-eclipse-plugin-deps, umlet-eclipse-p2 (only if you need to build an update site)
 
