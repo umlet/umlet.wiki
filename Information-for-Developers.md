@@ -6,7 +6,7 @@ Umlet is available as Swing Standalone application, Eclipse Plugin, VSCode Plugi
 * **umlet-res:** resources of UMLet which should be placed on top level instead of within jars (e.g., to let the user change the palettes without unzipping jars)
 * **umlet-gwt:** the shared code for the web version of UMLet and the VSCode plugin
 * **umlet-web:** the web version of Umlet (www.umletino.com)
-* **umlet-vscode:** the Umlet VSCode (Visual Studio Code) Plugin (more infos in https://github.com/umlet/umlet/blob/master/umlet-vscode/README-dev.md)
+* **umlet-vscode:** the Umlet VSCode (Visual Studio Code) Plugin (more infos in [umlet-vscode/README-dev.md](https://github.com/umlet/umlet/blob/master/umlet-vscode/README-dev.md))
 * **umlet-standalone:** the Swing Standalone UMLet endpoint
 * **umlet-swing:** the Swing specific UMLet code which is shared by the Eclipse Plugin and Standalone UMLet
 * **umlet-eclipse-plugin:** the eclipse plugin project which is built with tycho. The maven build
