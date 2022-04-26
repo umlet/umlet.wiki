@@ -74,19 +74,19 @@ The ico and pngs in several sizes can be created from one source image using htt
 
 ## Steps to make a release build
 
-1. Update the version with "mvn changeVersion.launch" (updates pom.xml versions and MANIFEST.MF version in eclipse project)
+1. Update the version with "mvn changeVersion.launch". Enter version as MAJOR.MINOR.BUGFIX (e.g. 15.0.0) (updates pom.xml versions and MANIFEST.MF version in eclipse project)
 2. Afterwards do a maven build with "mvn clean install.launch" (IMPORTANT: step 1 and 2 cannot be combined into one mvn call, otherwise some maven plugins such as tycho would still use the old version)
 3. Check that all pom.xml files and the MANIFEST.MF contain the correct version
 4. Create a new tag which contains the changes; either per command line or with Eclipse EGit the following way:
   1. commit (but do not push!) the changes to the local branch
-  2. right mouse click on "umlet-parent" -> Team -> Advanced -> Tag ...
-  3. enter a name for the tag and click "create tag and start push" -> Next -> Finish
-5. Update version of master branch to next MAJOR.MINOR.BUGFIX-SNAPSHOT version (e.g. 14.3.0-SNAPSHOT, must have 3 parts and qualifier) and push it to the master branch
+  2. right mouse click on "umlet-parent" -> Team -> Advanced -> Create Tag ...
+  3. enter a name for the tag (in same style as previous version tags) and click "create tag and start push" -> Next -> Finish
+5. Update version of master branch to next MAJOR.MINOR.BUGFIX-SNAPSHOT version (e.g. 15.1.0-SNAPSHOT, must have 3 parts and qualifier) and push it to the master branch
 
 ## The following tests must be executed before a release (currently manually)
 
 Before every release the following parts of UMLet should be tested:
-  * Batch-Start (eg: `-action=convert -format=pdf -filename=C:/*.uxf -output=C:\`) (there is also an Eclipse launcher in the Baselet project which also uses Headless Mode "-Djava.awt.headless=true" which should also work for batch mode)
+  * Batch-Start (eg: `java -jar umlet.jar -action=convert -format=pdf -filename=palettes/*.uxf -output=.`) (there is also an Eclipse launcher in the Baselet project which also uses Headless Mode "-Djava.awt.headless=true" which should also work for batch mode)
   * starting with an uxf file as parameter (e.g. `java -jar umlet.jar palettes/Plots.uxf`) should open that file
   * Grouping and Selectionhandling of elements
   * Export to pdf and bmp
