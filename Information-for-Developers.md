@@ -26,7 +26,7 @@ If you're only interested in one platform, you can ignore unused modules.
 ## Building Umlet via Commandline
 The master branch and every pull request ist constantly built by Travis CI. [Click here](https://travis-ci.org/umlet/umlet) to see the latest build result and check the build log. Travis is configures via [travis.yml](https://github.com/umlet/umlet/blob/master/.travis.yml) file, where you can see that it is just a simple **mvn clean install** on the main [pom.xml](https://github.com/umlet/umlet/blob/master/pom.xml) file (**-P checks**  enables additional checks during the build, but it's not required)
 Therefore the steps to build umlet are simply:
-1. Install JDK8 (future versions may also work, check the travis.yml file for the tested versions). If you don't have a JDK, we suggest to use [AdoptOpenJDK](https://adoptopenjdk.net/)
+1. Install JDK8 (future versions may also work, check the travis.yml file for the tested versions). If you don't have a JDK, we suggest to use [Temurin from Adoptium.net](https://adoptium.net/)
 2. Install Git and [Apache Maven](https://maven.apache.org/). **NOTE: Maven 3.6.1 cannot be used to build the Eclipse Plugin [due to a bug](https://issues.apache.org/jira/browse/MNG-6642)!**
 3. Checkout Umlet from GitHub (e.g. by cloning https://github.com/umlet/umlet.git)
 4. Open a command line, **cd** into the cloned git repository, execute **mvn clean install** and wait until the build is finished
@@ -45,16 +45,17 @@ UMLet uses several generators and does some specific file copies to make the Uml
 **NOTE: Eclipse 2019-09 (and possibly other versions) ships with Maven 3.6.1 which cannot be used to build the Eclipse Plugin [due to a bug](https://issues.apache.org/jira/browse/MNG-6642). Please use Maven 3.6.0 or 3.6.2**
 
 1. You should use an Eclipse IDE with Maven integration (m2e) and Git integration (EGit).
-   1. A good choice is the "Eclipse for RCP and RAP Developers" which comes with m2e and EGit and with the Plug-in Development Environment (PDE) which you need to debug the UMLet Eclipse Plugin.
+   1. A good choice is the "Eclipse for RCP and RAP Developers" which comes with m2e and EGit and with the Plug-in Development Environment (PDE) which you need to debug the UMLet Eclipse Plugin. If you do not need to debug the Eclipse plugin, any Eclipse distribution with m2e and EGit will work.
    2. A useful setting is "Window -> Preferences -> Maven -> Hide folders of physically nested modules" to avoid "Open Type" from listing types multiple times
    3. If you see the error "Plugin execution not covered by lifecycle configuration" in the pom.xml files, you should install the appropriate connectors (they are used to tell Eclipse to do something if a Maven-Plugin is executed; e.g. if you use "add-sources" from the build-helper-plugin, you need the connector to tell Eclipse to add the src folder in the Eclipse project settings)
-   4. If you want to debug the the GWT version (UMLetino), you caninstall the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin), but usually the **umlet-parent/launch/Umletino GWT SuperDev Mode** launcher is easier to use (it starts the SuperDevMode using the maven plugin)
+   4. If you want to debug the the GWT version (UMLetino), you can try the GWT Plugin (https://github.com/gwt-plugins/gwt-eclipse-plugin), but usually the **umlet-parent/launch/Umletino GWT SuperDev Mode** launcher is easier to use (it starts the SuperDevMode using the maven plugin)
 2. Use "Import -> Existing Maven Projects" on the cloned Umlet Git Repository to import the UMLet project and its modules.
 3. If you see compile errors, the cause is probably that some generated sources are missing. To generate those, make an initial maven build (e.g. by calling **mvn clean install** or using the **umlet-parent/launch/mvn clean install.launch**)
 4. Select all Umlet modules and press F5 (to be sure that the filesystem is synched with Eclipse)
 5. Select all Umlet modules and press Alt+F5 -> OK to update the Maven Projects with the information from the pom.xml files
-6. If you don't need the Eclipse plugin or the GWT version, uncomment the module entries in the parent-pom.xml and they won't be built
+6. If you don't need the Eclipse plugin or the GWT based versions (Umletino/VScode Plugin), uncomment the module entries in the parent-pom.xml and they won't be built (all modules starting with **umlet-eclipse-** are only used for the Eclipse plugin)
 7. As mentioned before, there are useful Eclipse Launchers in **umlet-parent/launch/** which can be used to build, debug, ... Umlet
+8. If you can execute the maven build, but get unexpected Exceptions from javax.swing.* classes when starting the Umlet Standalone GUI from your IDE, maybe you are using a headless Java installation which is missing necessary classes. You can try if your installation can run the Umlet distributions from www.umlet.com. If it works, you should also be able to use it to start Umlet from Eclipse
 
 # Other Info
 
