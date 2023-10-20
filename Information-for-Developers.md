@@ -55,7 +55,7 @@ UMLet uses several generators and does some specific file copies to make the Uml
 5. Select all Umlet modules and press Alt+F5 -> OK to update the Maven Projects with the information from the pom.xml files
 6. If you don't need the Eclipse plugin or the GWT based versions (Umletino/VScode Plugin), uncomment the module entries in the parent-pom.xml and they won't be built (all modules starting with **umlet-eclipse-** are only used for the Eclipse plugin)
 7. As mentioned before, there are useful Eclipse Launchers in **umlet-parent/launch/** which can be used to build, debug, ... Umlet
-8. If you can execute the maven build, but get unexpected Exceptions from javax.swing.* classes when starting the Umlet Standalone GUI from your IDE, maybe you are using a headless Java installation which is missing necessary classes. You can try if your installation can run the Umlet distributions from www.umlet.com. If it works, you should also be able to use it to start Umlet from Eclipse
+8. If you can execute the maven build, but get unexpected Exceptions from javax.swing.* classes when starting the Umlet Standalone GUI from your IDE, maybe you are using a headless Java installation (which is missing necessary GUI classes). Please try another JDK distribution which contains a JRE with Swing classes. You could also try to run a Umlet distribution from www.umlet.com with your JDK package to make sure it contains all necessary classes. Otherwise try a JDK distribution like Temurin as mentioned above.
 
 # Other Info
 
