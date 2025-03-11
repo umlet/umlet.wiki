@@ -71,6 +71,22 @@ The ico and pngs in several sizes can be created from one source image using htt
 1. Copy a log4j.properties file into the Umlet directory (same location as umlet.jar) (sample log4j.properties: https://github.com/umlet/umlet/blob/master/umlet-standalone/src/test/resources/log4j.properties)
 2. start UMLet with the following command: `java -Dlog4j.configuration=file:log4j.properties -jar umlet.jar`
 
+## Debug GWT Code (using SuperDev mode)
+Please read https://www.gwtproject.org/doc/latest/DevGuideCompilingAndDebugging.html for some background about GWT and its Devmode (sometimes called SuperDev mode because there was a legacy Devmode which used browser plugins but has long been deprecated)
+
+To start the GWT dev mode, use the launcher `umlet-parent/Umletino GWT SuperDev Mode.launch` or call `mvn process-resources -Pgwtdevmode` from within the `umlet-web` project
+Then a Java Swing style popup will open which reads "GWT Development Mode" where you press the button "Copy to Clipboard" and paste the URL into the browser. It will load Umletino.
+
+From there you can open the dev console (F12) switch to "Debugger" and use the Java sourcemaps to navigate through your code.
+Typically: use "Ctrl+P" to open any Java class, type e.g. "Note" and set a breakpoint within the "drawCommonContent" method. Now move a note element and it will hold.
+
+Some caveats:
+* It's more cumbersome to debug the GWT application compared to the Swing application, so if you want to debug something which is part of umlet-elements (most of UMLets code is), we suggest to start the standalone Umlet application and debug it instead. Most logic is shared, so you will be able to fix most things there and it will automatically work in the GWT version.
+* After changing something in umlet-web, you have to press F5 to reload the page and see the change
+* After changing code in dependencies like umlet-elements, a simple F5 will not be enough. Typically you have to rebuild the changes project with maven and maybe also restart the superdev mode. If major changes in umlet-elements are planned, maybe temporarily include its code into umlet-web to make sure it's part of the project, then debugging will be simpler (there was only 1 GWT project before we split it into Umletino and VSCode Umlet, so most of the time we didn't have this issue. Maybe there is a simpler way to debug project dependencies without mvn rebuild which we don't know yet)
+
+
+
 # Releasing Umlet
 
 ## Steps to make a release build
