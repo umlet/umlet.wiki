@@ -83,8 +83,7 @@ Typically: use "Ctrl+P" to open any Java class, type e.g. "Note" and set a break
 Some caveats:
 * It's more cumbersome to debug the GWT application compared to the Swing application, so if you want to debug something which is part of umlet-elements (most of UMLets code is), we suggest to start the standalone Umlet application and debug it instead. Most logic is shared, so you will be able to fix most things there and it will automatically work in the GWT version.
 * After changing something in umlet-web, you have to press F5 to reload the page and see the change
-* After changing code in dependencies like umlet-elements, a simple F5 will not be enough. Typically you have to rebuild the changes project with maven and maybe also restart the superdev mode. If major changes in umlet-elements are planned, maybe temporarily include its code into umlet-web to make sure it's part of the project, then debugging will be simpler
-  * there was only 1 GWT project before we split it into Umletino and VSCode Umlet, so most of the time we didn't have this issue. Maybe there is a simpler way to debug project dependencies without mvn rebuild which we don't know yet
+* After changing code in dependencies like umlet-elements or umlet-gwt, a simple F5 will not be enough. Typically you have to rebuild the changes project with maven and maybe also restart the superdev mode. If major changes in umlet-elements are planned, maybe temporarily include its code into umlet-web to make sure it's part of the project, then debugging will be simpler
 
 # Releasing Umlet
 
