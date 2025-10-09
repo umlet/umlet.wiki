@@ -11,7 +11,7 @@ Your JVM (Java Virtual Machine) needs more memory to convert such a large diagra
 	- You can use the most important UMLet features via menu
 	- `File > New > Other > Other > Umlet diagram` can be used to create new diagrams
 
-From v14.3 on, you can enable the extended Eclipse integration with **Right click > configure > Enable Umlet Builder** or by putting a property `<com.umlet.nature.enabled>true</com.umlet.nature.enabled>` into your pom.xml (for maven projects). This enables the following additional features (see also [#351](https://github.com/umlet/umlet/pull/351)).
+From v14.3 on, you can enable the extended Eclipse integration with **Right click > configure > Enable Umlet Builder**. This enables the following additional features (see also [#351](https://github.com/umlet/umlet/pull/351)).
 - After saving an uxf file, Eclipse automatically exports a png file next to it.
 - Renaming an uxf or png file will automatically rename the other file and every JavaDoc link
 - Link UMLet diagrams in Javadoc using `<img src="path_to_diagram.png">`
