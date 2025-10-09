@@ -62,7 +62,7 @@ UMLet uses several generators and does some specific file copies to make the Uml
 ## Creating the Umlet.exe
 
 Executables are created using http://launch4j.sourceforge.net
-Download Launch4J, import the launch4j_project.xml file and you can create updated versions of the executable
+Download Launch4J, import the umlet-standalone/src/exe/launch4j_project.xml file and you can create updated versions of the executable
 
 The ico and pngs in several sizes can be created from one source image using https://iconverticons.com
 
