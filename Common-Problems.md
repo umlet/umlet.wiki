@@ -130,8 +130,9 @@ To fix these problems, a simpler version of custom elements has been created (av
 The customizations which are shown there are not based on a compiler, but instead use a simplified Java-like syntax to allow the user to draw different shapes into existing elements.
 For example, the database-object on the top right of the palette is simply an empty Text-element (the same as in the **UML Common Elements** palette) enhanced with custom drawings.
 This kind of customization can be applied to any regular element, is secure and portable.
-The 2 disadvantages of those elements are:
-* the syntax is limited in comparison to the classic Custom Element syntax (basically no loops and no if/else). If you need such features, check out the **Advanced Drawings** palette which support for-loops
-* the customization calls are part of the element properties which make the properties look a bit "ugly" but it's easy to copy the customization to any other element
+
+The 2 disadvantages of the new variant are:
+* the syntax is limited compared to classic Custom Element syntax (e.g. no loops and no if/else). If you need such features, check out the **Advanced Drawings** palette which for and if, but still don't execute random Java code and therefore are still secure and run on web based versions
+* the customization calls are part of the element properties which makes them look a bit "ugly", but that way it's easy to copy the customization to any other element
 
 We strongly suggest to use the new way of customizing elements (as presented in the **Custom Drawings** and **Advanced Drawings** palettes) and avoid the use of classic Custom Elements.
